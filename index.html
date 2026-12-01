@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>【プロセカ】ランダムガチャ!!</title>
+<meta name="description" content="プロジェクトセカイ(プロセカ)のキャラクターや楽曲から、ランダムに引けるファンメイドのガチャページ。「キャラであそぶ！」「楽曲であそぶ！」から選べます。">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="【プロセカ】ランダムガチャ!!">
+<meta property="og:description" content="プロジェクトセカイ(プロセカ)のキャラクターや楽曲から、ランダムに引けるファンメイドのガチャページ。「キャラであそぶ！」「楽曲であそぶ！」から選べます。">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Maru+Gothic:wght@500;700&display=swap">
+<style>
+/* 入口ページ(72bdp5wrmg-cmyk.github.io の一番上のページ)。ガチャの2つのページへのリンクと説明だけの、スクリプトなしのページです。
+   色・書体・ボタンの形(左右がとがった六角形)は、キャラのガチャのページと同じです。 */
+:root{
+  --bg:#33AAEE; --fg:#ffffff;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+html{height:100%}
+*,*::before,*::after{box-sizing:inherit}
+body{
+  margin:0;min-height:100%;background:var(--bg);color:var(--fg);
+  font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Yu Gothic",sans-serif;
+}
+main{
+  max-width:720px;margin:0 auto;min-height:100%;
+  padding:20px max(20px,env(safe-area-inset-right,0px)) 26px max(20px,env(safe-area-inset-left,0px));
+  display:flex;flex-direction:column;justify-content:center;
+}
+h1{
+  font-family:"Dela Gothic One","Zen Maru Gothic",sans-serif;font-weight:400;letter-spacing:.02em;
+  font-size:clamp(34px,10.5vw,60px);line-height:1.15;margin:28px 0 6px;
+}
+.lead{margin:0 0 34px;font-weight:500;font-size:clamp(15px,4vw,20px);opacity:.92}
+.pick{margin:0 0 34px}
+.desc{margin:16px 0 0;font-size:15px;line-height:1.7;max-width:34em;text-wrap:pretty}
+/* 説明文は、ことばのまとまりごとに行を変える(1〜2文字だけが次の行に残らないように) */
+.ph{display:inline-block}
+/* ボタン: 左右がとがった六角形。形は後ろに敷く ::before が受け持ち、下の影は1段下にずらした六角形(::after) */
+.btn{
+  --tip:.7em;
+  --hex:polygon(var(--tip) 0,calc(100% - var(--tip)) 0,100% 50%,calc(100% - var(--tip)) 100%,var(--tip) 100%,0 50%);
+  position:relative;isolation:isolate;display:inline-block;max-width:100%;
+  font:inherit;font-weight:700;font-size:clamp(19px,5.6vw,26px);line-height:1.3;color:var(--bg);
+  text-decoration:none;text-align:center;
+  padding:.7em calc(var(--tip) + 1.1em);
+  -webkit-tap-highlight-color:transparent;touch-action:manipulation;cursor:pointer;
+}
+.btn::before{
+  content:"";position:absolute;top:0;right:0;bottom:0;left:0;z-index:-1;
+  background:var(--fg);-webkit-clip-path:var(--hex);clip-path:var(--hex);
+}
+.btn::after{
+  content:"";position:absolute;top:0;right:0;bottom:0;left:0;z-index:-2;
+  background:rgba(0,0,0,.22);-webkit-clip-path:var(--hex);clip-path:var(--hex);transform:translateY(4px);
+}
+.btn:active{transform:translateY(2px)}
+.btn:active::after{transform:translateY(2px)}
+.btn:focus-visible{outline:3px solid var(--fg);outline-offset:6px}
+.notes{margin:8px 0 0;font-size:12px;line-height:1.6;opacity:.85}
+.notes p{margin:0}
+.notes p+p{margin-top:.6em}
+/* 「色を強制する」表示(Windows のハイコントラストなど)では、形の下敷きは使わず、システムの色の枠線にする */
+@media (forced-colors:active){
+  .btn{border:2px solid ButtonText}
+  .btn::before,.btn::after{display:none}
+}
+</style>
+</head>
+<body>
+<main>
+  <h1>【プロセカ】<br>ランダムガチャ!!</h1>
+  <p class="lead">あそびたいほうを選んでください。</p>
+
+  <section class="pick">
+    <a class="btn" href="/prsk_character_random/">キャラであそぶ！</a>
+    <p class="desc"><span class="ph">26人のキャラクターから、</span><span class="ph">ランダムに1人(ひとりで遊ぶ)、</span><span class="ph">または2〜6人(ペアで遊ぶ)を引けます。</span></p>
+  </section>
+
+  <section class="pick">
+    <a class="btn" href="/prsk_character_random/song.html#song">楽曲であそぶ！</a>
+    <p class="desc"><span class="ph">ゲームの楽曲から、</span><span class="ph">ランダムに1曲を引けます。</span><span class="ph">3DMV・2DMV・原曲MVで</span><span class="ph">絞り込むこともできます。</span></p>
+  </section>
+
+  <div class="notes">
+    <p>プロジェクトセカイ カラフルステージ! feat. 初音ミク(プロセカ)のキャラクターや楽曲から、ランダムに引けるファンメイドの非公式ページです。</p>
+    <p>キャラクター画像の著作権は各権利者に帰属します。</p>
+    <p>楽曲情報やジャケット写真の著作権は各権利者に帰属します。</p>
+  </div>
+</main>
+</body>
+</html>
